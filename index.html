@@ -4,12 +4,12 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Diana's Salon — Specialized Colorist in Burlington</title>
-<meta name="description" content="Diana's Salon — a specialized colorist in Burlington, Ontario. Balayage, highlights, colour, cuts, keratin and styling, by appointment. Text 647-688-2316 to book." />
+<meta name="description" content="Diana's Salon — a specialized colorist in Burlington, Ontario. Balayage, highlights, colour, cuts, keratin and styling, by appointment. Book online or text 647-688-2316." />
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png" />
 <link rel="apple-touch-icon" href="images/favicon-180.png" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Diana's Salon — Specialized Colorist in Burlington" />
-<meta property="og:description" content="Balayage, highlights, colour & styling by appointment in Burlington, ON. Text 647-688-2316 to book." />
+<meta property="og:description" content="Balayage, highlights, colour & styling by appointment in Burlington, ON. Book online or text 647-688-2316." />
 <meta property="og:image" content="https://dianasalon.ca/images/og-image.png" />
 <meta property="og:url" content="https://dianasalon.ca/" />
 <link rel="canonical" href="https://dianasalon.ca/" />
@@ -181,14 +181,15 @@
   .ig-follow { margin-top: 1.7rem; gap: 0.55rem; }
   .ig-follow .ig-ic-sm { width: 16px; height: 16px; }
   .ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.7rem, 1.6vw, 1.1rem); max-width: 840px; margin: 0 auto; }
-  .ig-tile { position: relative; aspect-ratio: 4 / 5; }
+  .ig-tile { position: relative; display: block; aspect-ratio: 4 / 5; text-decoration: none; color: inherit; }
   .ig-tile image-slot { width: 100%; height: 100%; }
   .ig-ov {
     position: absolute; inset: 0; display: grid; place-items: center; border-radius: 6px;
     background: rgba(92, 70, 67, 0); opacity: 0; transition: opacity 0.3s ease, background 0.3s ease;
     pointer-events: none;
   }
-  .ig-tile:hover .ig-ov { opacity: 1; background: rgba(92, 70, 67, 0.34); }
+  .ig-tile:hover .ig-ov,
+  .ig-tile:focus-visible .ig-ov { opacity: 1; background: rgba(92, 70, 67, 0.34); }
   .ig-ov svg { width: 34px; height: 34px; color: var(--ivory); }
   .ig-foot { text-align: center; margin-top: clamp(2.2rem, 4vw, 3rem); display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: center; }
   .social-pill {
@@ -235,6 +236,7 @@
   .info-block + .info-block { margin-top: 1.6rem; }
   .info-block h4 { font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--rose); margin-bottom: 0.9rem; font-weight: 400; }
   .info-block p { color: rgba(247,240,231,0.85); font-size: 1rem; line-height: 1.65; }
+  .info-block .lang-note { display: block; margin-top: 0.55rem; font-size: 0.9rem; color: rgba(247,240,231,0.68); }
   .info-block a { color: var(--ivory); text-decoration: none; border-bottom: 1px solid rgba(247,240,231,0.3); padding-bottom: 1px; transition: border-color 0.3s; }
   .info-block a:hover { border-color: var(--rose); }
   .colophon { border-top: 1px solid rgba(247,240,231,0.18); padding-top: 2rem; display: flex; flex-wrap: wrap; gap: 1.4rem; justify-content: space-between; align-items: center; }
@@ -248,21 +250,22 @@
   .book-bar { display: none; }
   @media (max-width: 760px) {
     .book-bar {
-      display: flex; gap: 0.6rem; align-items: stretch;
+      display: flex; gap: 0.45rem; align-items: stretch;
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
-      padding: 0.7rem 0.9rem calc(0.7rem + env(safe-area-inset-bottom));
+      padding: 0.65rem 0.75rem calc(0.65rem + env(safe-area-inset-bottom));
       background: rgba(247, 240, 231, 0.94);
       backdrop-filter: blur(14px);
       box-shadow: 0 -1px 0 var(--line), 0 -12px 30px -20px rgba(92,70,67,0.5);
     }
     .book-bar a {
-      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-      text-decoration: none; font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase;
-      font-weight: 400; padding: 0.95rem 1rem; border-radius: 100px; white-space: nowrap;
+      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      text-decoration: none; font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase;
+      font-weight: 400; padding: 0.9rem 0.65rem; border-radius: 100px; white-space: nowrap;
     }
-    .book-bar .bb-text { flex: 1.6; background: var(--coffee); color: var(--ivory); }
+    .book-bar .bb-book { flex: 1.35; background: var(--coffee); color: var(--ivory); }
+    .book-bar .bb-text { background: var(--ivory-deep); color: var(--coffee); border: 1px solid var(--line); }
     .book-bar .bb-wa { background: var(--rose-soft); color: var(--coffee); }
-    .book-bar svg { width: 17px; height: 17px; }
+    .book-bar svg { width: 15px; height: 15px; flex-shrink: 0; }
     body { padding-bottom: 4.7rem; }
   }
 
@@ -369,7 +372,7 @@
     <div class="wrap about-grid">
       <div class="about-visual reveal">
         <span class="frame"></span>
-        <image-slot id="portrait" shape="rounded" radius="6" fit="cover" src="images/diana-portrait.webp" placeholder="Drop a portrait of Diana"></image-slot>
+        <image-slot id="portrait" shape="rounded" radius="6" fit="cover" src="images/diana-portrait.webp" alt="Portrait of Diana, specialized hair colorist at Diana's Salon" aria-label="Portrait of Diana, specialized hair colorist at Diana's Salon" placeholder="Drop a portrait of Diana"></image-slot>
       </div>
       <div class="about-copy reveal">
         <span class="eyebrow" data-es="Conoce a tu Estilista">Meet Your Stylist</span>
@@ -401,15 +404,15 @@
         <a class="btn ig-follow" href="https://www.instagram.com/dianas_salon/" target="_blank" rel="noopener noreferrer" data-es="Seguir en Instagram"><svg class="ig-ic-sm" aria-hidden="true"><use href="#ig-glyph"></use></svg>Follow on Instagram</a>
       </div>
       <div class="ig-grid reveal">
-        <div class="ig-tile"><image-slot id="ig1" shape="rounded" radius="6" fit="cover" src="images/work-1.webp" placeholder="Post"></image-slot><span class="ig-ov"><svg aria-hidden="true"><use href="#ig-glyph"></use></svg></span></div>
-        <div class="ig-tile"><image-slot id="ig2" shape="rounded" radius="6" fit="cover" src="images/work-2.webp" placeholder="Post"></image-slot><span class="ig-ov"><svg aria-hidden="true"><use href="#ig-glyph"></use></svg></span></div>
-        <div class="ig-tile"><image-slot id="ig3" shape="rounded" radius="6" fit="cover" src="images/work-3.webp" placeholder="Post"></image-slot><span class="ig-ov"><svg aria-hidden="true"><use href="#ig-glyph"></use></svg></span></div>
-        <div class="ig-tile"><image-slot id="ig4" shape="rounded" radius="6" fit="cover" src="images/work-4.webp" placeholder="Post"></image-slot><span class="ig-ov"><svg aria-hidden="true"><use href="#ig-glyph"></use></svg></span></div>
-        <div class="ig-tile"><image-slot id="ig5" shape="rounded" radius="6" fit="cover" src="images/work-5.webp" placeholder="Post"></image-slot><span class="ig-ov"><svg aria-hidden="true"><use href="#ig-glyph"></use></svg></span></div>
-        <div class="ig-tile"><image-slot id="ig6" shape="rounded" radius="6" fit="cover" src="images/work-6.webp" placeholder="Post"></image-slot><span class="ig-ov"><svg aria-hidden="true"><use href="#ig-glyph"></use></svg></span></div>
-        <div class="ig-tile"><image-slot id="ig7" shape="rounded" radius="6" fit="cover" src="images/work-8.webp" placeholder="Post"></image-slot><span class="ig-ov"><svg aria-hidden="true"><use href="#ig-glyph"></use></svg></span></div>
-        <div class="ig-tile"><image-slot id="ig8" shape="rounded" radius="6" fit="cover" src="images/work-9.webp" placeholder="Post"></image-slot><span class="ig-ov"><svg aria-hidden="true"><use href="#ig-glyph"></use></svg></span></div>
-        <div class="ig-tile"><image-slot id="ig9" shape="rounded" radius="6" fit="cover" src="images/work-10.webp" placeholder="Post"></image-slot><span class="ig-ov"><svg aria-hidden="true"><use href="#ig-glyph"></use></svg></span></div>
+        <a class="ig-tile" href="https://www.instagram.com/dianas_salon/" target="_blank" rel="noopener noreferrer" aria-label="View hair colour transformation 1 on Instagram"><image-slot id="ig1" shape="rounded" radius="6" fit="cover" src="images/work-1.webp" alt="Hair colour and styling transformation by Diana's Salon" placeholder="Post"></image-slot><span class="ig-ov"><svg aria-hidden="true"><use href="#ig-glyph"></use></svg></span></a>
+        <a class="ig-tile" href="https://www.instagram.com/dianas_salon/" target="_blank" rel="noopener noreferrer" aria-label="View hair colour transformation 2 on Instagram"><image-slot id="ig2" shape="rounded" radius="6" fit="cover" src="images/work-2.webp" alt="Balayage and highlights by Diana's Salon" placeholder="Post"></image-slot><span class="ig-ov"><svg aria-hidden="true"><use href="#ig-glyph"></use></svg></span></a>
+        <a class="ig-tile" href="https://www.instagram.com/dianas_salon/" target="_blank" rel="noopener noreferrer" aria-label="View hair colour transformation 3 on Instagram"><image-slot id="ig3" shape="rounded" radius="6" fit="cover" src="images/work-3.webp" alt="Dimensional hair colour and waves by Diana's Salon" placeholder="Post"></image-slot><span class="ig-ov"><svg aria-hidden="true"><use href="#ig-glyph"></use></svg></span></a>
+        <a class="ig-tile" href="https://www.instagram.com/dianas_salon/" target="_blank" rel="noopener noreferrer" aria-label="View hair colour transformation 4 on Instagram"><image-slot id="ig4" shape="rounded" radius="6" fit="cover" src="images/work-4.webp" alt="Blonde highlights and blowout by Diana's Salon" placeholder="Post"></image-slot><span class="ig-ov"><svg aria-hidden="true"><use href="#ig-glyph"></use></svg></span></a>
+        <a class="ig-tile" href="https://www.instagram.com/dianas_salon/" target="_blank" rel="noopener noreferrer" aria-label="View hair colour transformation 5 on Instagram"><image-slot id="ig5" shape="rounded" radius="6" fit="cover" src="images/work-5.webp" alt="Haircut and glossy colour finish by Diana's Salon" placeholder="Post"></image-slot><span class="ig-ov"><svg aria-hidden="true"><use href="#ig-glyph"></use></svg></span></a>
+        <a class="ig-tile" href="https://www.instagram.com/dianas_salon/" target="_blank" rel="noopener noreferrer" aria-label="View hair colour transformation 6 on Instagram"><image-slot id="ig6" shape="rounded" radius="6" fit="cover" src="images/work-6.webp" alt="Soft balayage blend by Diana's Salon" placeholder="Post"></image-slot><span class="ig-ov"><svg aria-hidden="true"><use href="#ig-glyph"></use></svg></span></a>
+        <a class="ig-tile" href="https://www.instagram.com/dianas_salon/" target="_blank" rel="noopener noreferrer" aria-label="View hair colour transformation 7 on Instagram"><image-slot id="ig7" shape="rounded" radius="6" fit="cover" src="images/work-8.webp" alt="Hair smoothing and shine treatment by Diana's Salon" placeholder="Post"></image-slot><span class="ig-ov"><svg aria-hidden="true"><use href="#ig-glyph"></use></svg></span></a>
+        <a class="ig-tile" href="https://www.instagram.com/dianas_salon/" target="_blank" rel="noopener noreferrer" aria-label="View hair colour transformation 8 on Instagram"><image-slot id="ig8" shape="rounded" radius="6" fit="cover" src="images/work-9.webp" alt="Custom colour and styling by Diana's Salon" placeholder="Post"></image-slot><span class="ig-ov"><svg aria-hidden="true"><use href="#ig-glyph"></use></svg></span></a>
+        <a class="ig-tile" href="https://www.instagram.com/dianas_salon/" target="_blank" rel="noopener noreferrer" aria-label="View hair colour transformation 9 on Instagram"><image-slot id="ig9" shape="rounded" radius="6" fit="cover" src="images/work-10.webp" alt="Full highlights and styled curls by Diana's Salon" placeholder="Post"></image-slot><span class="ig-ov"><svg aria-hidden="true"><use href="#ig-glyph"></use></svg></span></a>
       </div>
       <div class="ig-foot reveal">
         <a class="social-pill" href="https://www.instagram.com/dianas_salon/" target="_blank" rel="noopener noreferrer"><svg class="sp-ic" aria-hidden="true"><use href="#ig-glyph"></use></svg>@dianas_salon</a>
@@ -432,7 +435,7 @@
       </div>
       <div class="hero-visual reveal">
         <span class="hero-accent"></span>
-        <image-slot id="hero" shape="rounded" radius="6" fit="cover" src="images/hero.webp" placeholder="Drop a hero photo of the salon or your work"></image-slot>
+        <image-slot id="hero" shape="rounded" radius="6" fit="cover" src="images/hero.webp" alt="Featured hair colour and styling work at Diana's Salon in Burlington" aria-label="Featured hair colour and styling work at Diana's Salon in Burlington" placeholder="Drop a hero photo of the salon or your work"></image-slot>
         <a href="sms:+16476882316" class="hero-tag">
           <div class="lbl" data-es="Escríbeme para reservar">Text to book</div>
           <div class="num">647-688-2316</div>
@@ -600,7 +603,7 @@
         <div class="reveal">
           <div class="info-block">
             <h4 data-es="Por Cita">By Appointment</h4>
-            <p data-es="Reserva en línea cuando gustes o escríbeme por mensaje de texto o DM. Comparte tu disponibilidad y encontraremos un horario que funcione para ti.">Book online anytime or reach out by text or DM. Share your availability and I'll find a time that works for you.</p>
+            <p data-es="Reserva en línea cuando gustes o escríbeme por mensaje de texto o DM. Comparte tu disponibilidad y encontraremos un horario que funcione para ti.<span class='lang-note'>Nota: La página de Square está en inglés, pero es muy fácil de usar; si prefieres reservar en español, escríbeme por texto o WhatsApp.</span>">Book online anytime or reach out by text or DM. Share your availability and I'll find a time that works for you.<span class="lang-note">Booking page is powered by Square — quick self-booking 24/7, or message me directly in English or Spanish.</span></p>
           </div>
           <div class="info-block">
             <h4 data-es="Ubicación">Where</h4>
@@ -628,9 +631,13 @@
 
 <!-- Sticky mobile booking bar -->
 <div class="book-bar" aria-label="Book an appointment">
+  <a href="https://square.site/book/EMV8C835E2M5G/diana-salon?utm_id=97760_v0_s00_e0_tv3" target="_blank" rel="noopener noreferrer" class="bb-book">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+    <span data-es="Reservar">Book Online</span>
+  </a>
   <a href="sms:+16476882316" class="bb-text">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-    <span data-es="Reservar por texto">Text to Book</span>
+    <span data-es="Texto">Text</span>
   </a>
   <a href="https://wa.me/16476882316" target="_blank" rel="noopener noreferrer" class="bb-wa" aria-label="WhatsApp">
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35zM12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.45A10 10 0 1 0 12 2z"></path></svg>
@@ -645,6 +652,22 @@
   const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 24);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Ensure underlying <img> elements inside <image-slot> inherit alt text for screen readers & SEO
+  function syncImageSlotAlts() {
+    document.querySelectorAll('image-slot[alt]').forEach((slot) => {
+      const altText = slot.getAttribute('alt');
+      const applyAlt = (root) => {
+        if (!root) return;
+        const img = root.querySelector('img');
+        if (img && !img.getAttribute('alt')) img.setAttribute('alt', altText);
+      };
+      applyAlt(slot);
+      applyAlt(slot.shadowRoot);
+    });
+  }
+  syncImageSlotAlts();
+  window.addEventListener('load', syncImageSlotAlts);
 
   // ---------- Bilingual EN / ES ----------
   const i18nEls = Array.from(document.querySelectorAll('[data-es]'));
