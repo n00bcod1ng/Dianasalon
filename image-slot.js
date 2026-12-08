@@ -1,50 +1,50 @@
 // @ds-adherence-ignore -- omelette starter scaffold (raw elements/hex/px by design)
 /* BEGIN USAGE */
 /**
- * <image-slot> — user-fillable image placeholder.
+- <image-slot> — user-fillable image placeholder.
  *
- * Drop this into a deck, mockup, or page wherever you want the user to
- * supply an image. You control the slot's shape and size; the user fills it
- * by dragging an image file onto it (or clicking to browse). The dropped
- * image persists across reloads via a .image-slots.state.json sidecar —
- * same read-via-fetch / write-via-window.omelette pattern as
- * design_canvas.jsx, so the filled slot shows on share links, downloaded
- * zips, and PPTX export. Outside the omelette runtime the slot is read-only.
+- Drop this into a deck, mockup, or page wherever you want the user to
+- supply an image. You control the slot's shape and size; the user fills it
+- by dragging an image file onto it (or clicking to browse). The dropped
+- image persists across reloads via a .image-slots.state.json sidecar —
+- same read-via-fetch / write-via-window.omelette pattern as
+- design_canvas.jsx, so the filled slot shows on share links, downloaded
+- zips, and PPTX export. Outside the omelette runtime the slot is read-only.
  *
- * The host bridge only allows sidecar writes at the project root, so the
- * HTML that uses this component is assumed to live at the project root too
- * (same constraint as design_canvas.jsx).
+- The host bridge only allows sidecar writes at the project root, so the
+- HTML that uses this component is assumed to live at the project root too
+- (same constraint as design_canvas.jsx).
  *
- * Attributes:
- *   id           Persistence key. REQUIRED for the drop to survive reload —
- *                every slot on the page needs a distinct id.
- *   shape        'rect' | 'rounded' | 'circle' | 'pill'   (default 'rounded')
- *                'circle' applies 50% border-radius; on a non-square slot
- *                that's an ellipse — set equal width and height for a true
- *                circle.
- *   radius       Corner radius in px for 'rounded'.       (default 12)
- *   mask         Any CSS clip-path value. Overrides `shape` — use this for
- *                hexagons, blobs, arbitrary polygons.
- *   fit          object-fit: cover | contain | fill.       (default 'cover')
- *                With cover (the default) double-clicking the filled slot
- *                enters a reframe mode: the whole image spills past the mask
- *                (translucent outside, opaque inside), drag to reposition,
- *                corner-drag to scale. The crop persists alongside the image
- *                in the sidecar. contain/fill stay static.
- *   position     object-position for fit=contain|fill.     (default '50% 50%')
- *   placeholder  Empty-state caption.                      (default 'Drop an image')
- *   src          Optional initial/fallback image URL. A user drop overrides
- *                it; clearing the drop reveals src again.
+- Attributes:
+-   id           Persistence key. REQUIRED for the drop to survive reload —
+-                every slot on the page needs a distinct id.
+-   shape        'rect' | 'rounded' | 'circle' | 'pill'   (default 'rounded')
+-                'circle' applies 50% border-radius; on a non-square slot
+-                that's an ellipse — set equal width and height for a true
+-                circle.
+-   radius       Corner radius in px for 'rounded'.       (default 12)
+-   mask         Any CSS clip-path value. Overrides `shape` — use this for
+-                hexagons, blobs, arbitrary polygons.
+-   fit          object-fit: cover | contain | fill.       (default 'cover')
+-                With cover (the default) double-clicking the filled slot
+-                enters a reframe mode: the whole image spills past the mask
+-                (translucent outside, opaque inside), drag to reposition,
+-                corner-drag to scale. The crop persists alongside the image
+-                in the sidecar. contain/fill stay static.
+-   position     object-position for fit=contain|fill.     (default '50% 50%')
+-   placeholder  Empty-state caption.                      (default 'Drop an image')
+-   src          Optional initial/fallback image URL. A user drop overrides
+-                it; clearing the drop reveals src again.
  *
- * Size and layout come from ordinary CSS on the element — width/height
- * inline or from a parent grid — so it composes with any layout.
+- Size and layout come from ordinary CSS on the element — width/height
+- inline or from a parent grid — so it composes with any layout.
  *
- * Usage:
- *   <image-slot id="hero"   style="width:800px;height:450px" shape="rounded" radius="20"
- *               placeholder="Drop a hero image"></image-slot>
- *   <image-slot id="avatar" style="width:120px;height:120px" shape="circle"></image-slot>
- *   <image-slot id="kite"   style="width:300px;height:300px"
- *               mask="polygon(50% 0, 100% 50%, 50% 100%, 0 50%)"></image-slot>
+- Usage:
+-   <image-slot id="hero"   style="width:800px;height:450px" shape="rounded" radius="20"
+-               placeholder="Drop a hero image"></image-slot>
+-   <image-slot id="avatar" style="width:120px;height:120px" shape="circle"></image-slot>
+-   <image-slot id="kite"   style="width:300px;height:300px"
+-               mask="polygon(50% 0, 100% 50%, 50% 100%, 0 50%)"></image-slot>
  */
 /* END USAGE */
 
@@ -161,20 +161,21 @@
 
   // ── Custom element ──────────────────────────────────────────────────────
   const stylesheet =
-    ':host{display:inline-block;position:relative;vertical-align:top;' +
+    ':host{display:inline-block;position:relative;vertical-align:top;touch-action:pan-y;' +
     '  font:13px/1.3 system-ui,-apple-system,sans-serif;color:rgba(0,0,0,.55);width:240px;height:160px}' +
     '.frame{position:absolute;inset:0;overflow:hidden;background:rgba(0,0,0,.04)}' +
     // .frame img (clipped) and .spill (unclipped ghost + handles) share the
     // same left/top/width/height in frame-%, computed by _applyView(), so the
     // inside-mask crop and the outside-mask spill stay pixel-aligned.
     '.frame img{position:absolute;max-width:none;transform:translate(-50%,-50%);' +
-    '  -webkit-user-drag:none;user-select:none;touch-action:none}' +
+    '  -webkit-user-drag:none;user-select:none;touch-action:pan-y}' +
     // Reframe mode (double-click): the full image spills past the mask. The
     // spill layer is sized to the IMAGE bounds so its corners are where the
     // resize handles belong. The ghost <img> inside is translucent; the real
     // clipped <img> underneath shows the opaque in-mask crop.
     '.spill{position:absolute;transform:translate(-50%,-50%);display:none;z-index:1;' +
-    '  cursor:grab;touch-action:none}' +
+    '  cursor:grab;touch-action:pan-y}' +
+    ':host([data-reframe]) .spill{touch-action:none}' +
     ':host([data-panning]) .spill{cursor:grabbing}' +
     '.spill .ghost{position:absolute;inset:0;width:100%;height:100%;opacity:.35;' +
     '  pointer-events:none;-webkit-user-drag:none;user-select:none;' +
