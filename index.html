@@ -85,7 +85,7 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
   body {
     background: var(--ivory);
     color: var(--coffee);
@@ -93,7 +93,6 @@
     font-weight: 300;
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
   }
   body.nav-open { overflow: hidden; }
   ::selection { background: var(--rose-soft); }
@@ -413,6 +412,9 @@
     .menu-grid { grid-template-columns: 1fr; }
     .about-visual { max-width: 460px; }
     .why-list { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   }
   @media (max-width: 680px) {
     .ig-grid { grid-template-columns: 1fr; max-width: 380px; gap: 1rem; }
@@ -792,22 +794,6 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) setMenu(false);
   });
-
-  // Ensure underlying <img> elements inside <image-slot> inherit alt text for screen readers & SEO
-  function syncImageSlotAlts() {
-    document.querySelectorAll('image-slot[alt]').forEach((slot) => {
-      const altText = slot.getAttribute('alt');
-      const applyAlt = (root) => {
-        if (!root) return;
-        const img = root.querySelector('img');
-        if (img && !img.getAttribute('alt')) img.setAttribute('alt', altText);
-      };
-      applyAlt(slot);
-      applyAlt(slot.shadowRoot);
-    });
-  }
-  syncImageSlotAlts();
-  window.addEventListener('load', syncImageSlotAlts);
 
   // ---------- Bilingual EN / ES ----------
   const i18nEls = Array.from(document.querySelectorAll('[data-es]'));
